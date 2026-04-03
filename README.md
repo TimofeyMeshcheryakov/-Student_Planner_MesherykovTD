@@ -39,7 +39,7 @@ navArgument("subjectId") { type = NavType.StringType }
 ```
 
 ## Схему навигации между экранами
-```mermaid
+```
 Home --> Details(subjectId) --> Back --> Home
 Home --> Profile --> Back --> Home  
 Home --> Settings --> Back --> Home
@@ -95,12 +95,12 @@ navController.navigate(Screen.Details.createRoute(id))  // Компилятор 
  - Back Stack - стек экранов LIFO (последний вошел, первый вышел).
 
  - Схема: Home -> Profile -> Settings
-```mermaid
+```
 [Home] <- [Profile] <- [Settings]  <- вершина стека (текущий экран)
 ```
 ---
  - popBackStack() на Settings
-```mermaid
+```
 [Home] <- [Profile] <- [Settings]
 ```
 ---
@@ -118,7 +118,7 @@ navController.navigate(Screen.Details.createRoute(id))  // Компилятор 
  - Несуществующий маршрут → NavController игнорирует команду, ничего не происходит.
 
  - Обработка:
-```mermaid
+```
 navController.navigate("fakeRoute")  // краш нет
 
 Решения:
@@ -132,13 +132,13 @@ navController.navigate("fakeRoute")  // краш нет
  - launchSingleTop - предотвращает дублирование экрана на вершине стека.
 
  - Проблема без него:
-```mermaid
+```
 Home -> Profile -> Profile (клик повторно)
 Стек: [Home] <- [Profile] <- [Profile]  // Два одинаковых!
 ```
 ---
  - С launchSingleTop = true:
-```mermaid
+```
 Home -> Profile -> Profile (повторно)
 Стек: [Home] <- [Profile]  // Один экземпляр + onNewIntent()
 ```
